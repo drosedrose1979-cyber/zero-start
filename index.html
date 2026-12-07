@@ -145,7 +145,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <div class="step"><b>2</b><h3>Get your code</h3><p>Your 6-digit partner code shows on screen right away. Save it. It starts working once we approve you by hand.</p></div>
 <div class="step"><b>3</b><h3>Share your code</h3><p>Tell local businesses about our websites and give them your code. They enter it when they sign up, so they're tied to you.</p></div>
 <div class="step"><b>4</b><h3>They sign up</h3><p>They pick a plan. You start earning when their first payment clears.</p></div>
-<div class="step"><b>5</b><h3>You get paid</h3><p>Once a month, for every payment that cleared, by PayPal, Cash App or Stripe. You choose. No hold.</p></div>
+<div class="step"><b>5</b><h3>You get paid</h3><p>Once a month, for every payment that cleared, through Stripe. No hold.</p></div>
 </div>
 </div></section>
 
@@ -166,7 +166,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <div class="rules">
 <div class="rule"><h3>Tell people you earn</h3><p>When you share your code, say plainly that you get paid if they sign up. Never promise anyone income or results. No spam.</p></div>
 <div class="rule"><h3>Refunds and chargebacks</h3><p>If a payment you were paid on is refunded or charged back, you give back half your commission on it, from your next payout.</p></div>
-<div class="rule"><h3>Before your first payout</h3><p>Once you're approved, you pick PayPal, Cash App or Stripe, and we collect your payout details and W-9 privately. Never put tax numbers on the application form or send them by email or text.</p></div>
+<div class="rule"><h3>Before your first payout</h3><p>Once you're approved, you set up a Stripe account to get paid. Stripe collects your bank and tax details, not us. Never put tax numbers on the application form or send them by email or text.</p></div>
 <div class="rule"><h3>If rates change</h3><p>You keep the rate you're earning now. A higher tier you reach after a change pays the new rate.</p></div>
 </div>
 </div></section>
@@ -176,7 +176,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <details><summary>Does it cost anything to join?</summary><p>No. Joining is free.</p></details>
 <details><summary>What is my partner code?</summary><p>A 6-digit number that's yours alone. You get it on screen the moment you sign up. Businesses enter it when they sign up, and that's how we know they came from you. It starts working once we approve you.</p></details>
 <details><summary>I lost my code. What do I do?</summary><p>We emailed your code when you signed up. Search your email for "ZeroStart partner code", and check spam. If you signed up on this phone or computer, this page also shows it again. Still can't find it? <a class="mail" href="mailto:zerostart26@gmail.com">Contact me</a> and we'll look it up.</p></details>
-<details><summary>When am I paid?</summary><p>Once a month, for every payment that cleared that month. No hold. You choose PayPal, Cash App or Stripe.</p></details>
+<details><summary>When am I paid?</summary><p>Once a month, for every payment that cleared that month. No hold. You're paid through Stripe.</p></details>
 <details><summary>When does a Basic sign-up start paying me?</summary><p>Basic has 30 days free, so your first share is in the monthly payout after their first charge clears on day 31.</p></details>
 <details><summary>What if someone signs up without my code?</summary><p>Send timestamped proof you contacted them before they signed up, and we'll review it.</p></details>
 <details><summary>How can I contact you?</summary><p><a class="mail" href="mailto:zerostart26@gmail.com">Contact me</a> by email. Have a customer ready to sign up? <a class="mail" href="sms:+15135998815">Text me</a> right away. Text only, no calls.</p></details>
@@ -191,12 +191,10 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <div><label for="f-birthday">Birthday</label><input type="date" id="f-birthday" name="birthday" autocomplete="bday" min="1900-01-01" required aria-describedby="f-bday-hint"><p class="hint" id="f-bday-hint">You must be 18 or older.</p></div>
 <div><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" maxlength="200" required></div>
 <div><label for="f-phone">Phone (optional)</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" maxlength="30"></div>
-<div><label for="f-payout">How should we pay you?</label><select id="f-payout" name="payout_type"><option value="">Decide later</option><option>Cash App</option><option>PayPal</option></select></div>
-<div id="f-handle-wrap" hidden><label for="f-handle" id="f-handle-label">Your $Cashtag</label><input type="text" id="f-handle" name="payout_handle" maxlength="200" autocomplete="off" spellcheck="false"></div>
 <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
 <label class="chk"><input type="checkbox" id="f-terms" required> <span>I agree to the <a class="mail" href="partner-terms.html" target="_blank" rel="noopener">Partner Terms</a> (opens in a new tab).</span></label>
 <label class="chk"><input type="checkbox" id="f-textok"> <span>Optional: text me about my sign-up and payouts at the phone number above. Message and data rates may apply. Reply STOP to stop.</span></label>
-<p style="font-size:14px">Don't put a social security number, tax number or bank details here. A Cash App or PayPal is all we need to pay you, and you can add it later.</p>
+<p style="font-size:14px">Don't put a social security number, tax number or bank details here. You set up Stripe to get paid after you're approved.</p>
 <p class="err" id="f-err" role="alert" hidden></p>
 <p class="note" id="f-note" role="status" hidden></p>
 <button class="apply" type="submit" id="f-go">Sign up and get my code</button>
@@ -237,7 +235,7 @@ const QA=[
 ["Who can join?","Anyone 18 or older. Every partner is approved by hand.","#apply"],
 ["How do I join?","Fill out the sign-up form at the bottom of the page. Your 6-digit partner code shows up right away, and it starts working once we approve you by hand.","#apply"],
 ["What do I do with my code?","Give it to local businesses. They enter it when they sign up for a Built Like This website, and that ties them to you.","#how"],
-["When do I get paid?","Once a month, for every payment that cleared that month. No hold. You choose PayPal, Cash App or Stripe.","#faq"],
+["When do I get paid?","Once a month, for every payment that cleared that month. No hold. You're paid through Stripe.","#faq"],
 ["When does a Basic sign-up start paying me?","Basic has 30 days free, so your first share is in the monthly payout after their first charge clears on day 31.","#plans"],
 ["What do the businesses pay?","Basic is $99.99 a month after 30 days free, card required. Total Web Presence is $199.99 a month, no trial, first payment at sign-up. Your code doesn't change their price.","#plans"],
 ["What if a payment is refunded?","If a payment you were paid on is refunded or charged back, you give back half your commission on it, from your next payout.","#rules"],
@@ -264,7 +262,6 @@ const $=id=>document.getElementById(id);
 const form=$('signup'),done=$('done'),err=$('f-err'),go=$('f-go');
 const TODAY=(()=>{const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());return t.toISOString().slice(0,10);})();
 $('f-birthday').max=TODAY;
-$('f-payout').addEventListener('change',()=>{const t=$('f-payout').value;$('f-handle-wrap').hidden=!t;$('f-handle-label').textContent=t==='PayPal'?'Email or phone number on your PayPal':'Your $Cashtag';$('f-handle').placeholder=t==='PayPal'?'':'$YourName';});
 function show(rec,focus){form.hidden=true;done.hidden=false;$('mycode').textContent=rec.code;const u='https://builtlikethis.store/?ref='+rec.code;$('mylink').href=u;$('mylink').textContent='builtlikethis.store/?ref='+rec.code;$('emailnote').hidden=!rec.emailed;if(focus)done.focus();}
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
 if(saved&&/^\d{6}$/.test(saved.code)&&Number(saved.code)>=100001&&saved.v===2)show(saved,false);
@@ -280,14 +277,10 @@ form.addEventListener('submit',async e=>{
   if((Number(v('birthday').slice(0,4))+18)+v('birthday').slice(4)>TODAY)return fail('You must be 18 or older to be a partner.',$('f-birthday'));
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return fail('Enter a working email address.',$('f-email'));
   if(v('phone')&&v('phone').replace(/\D/g,'').length<10)return fail('Enter a phone number with area code, or leave it empty.',$('f-phone'));
-  const pt=$('f-payout').value,ph=v('handle');
-  if(pt==='Cash App'&&!/^\$[A-Za-z][A-Za-z0-9_-]{0,19}$/.test(ph))return fail('Enter your $Cashtag, like $YourName.',$('f-handle'));
-  if(pt==='PayPal'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ph)&&ph.replace(/\D/g,'').length<10)return fail('Enter the email or phone number on your PayPal.',$('f-handle'));
   if($('f-textok').checked&&!v('phone'))return fail('Add your phone number, or uncheck the text box.',$('f-phone'));
   if(!$('f-terms').checked)return fail('Check the box to agree to the Partner Terms.',$('f-terms'));
   const body=new URLSearchParams();
   ['first','last','birthday','email','phone'].forEach(k=>body.append(k,v(k)));
-  body.append('payout_type',pt);body.append('payout_handle',pt?ph:'');
   body.append('text_ok',$('f-textok').checked?'yes':'no');body.append('terms','yes');
   body.append('website',$('f-web').value);
   busy=true;go.disabled=true;go.textContent='Signing you up...';
