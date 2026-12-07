@@ -164,7 +164,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <h2>Questions</h2>
 <details><summary>Does it cost anything to join?</summary><p>No. Joining is free.</p></details>
 <details><summary>What is my partner code?</summary><p>A 6-digit number that's yours alone. You get it on screen the moment you sign up. Businesses enter it when they sign up, and that's how we know they came from you. It starts working once we approve you.</p></details>
-<details><summary>I lost my code. What do I do?</summary><p>If you signed up on this phone or computer, come back to this page and it shows your code again. Otherwise <a class="mail" href="mailto:zerostart26@gmail.com">contact me</a> and we'll look it up.</p></details>
+<details><summary>I lost my code. What do I do?</summary><p>We emailed your code when you signed up. Search your email for "ZeroStart partner code", and check spam. If you signed up on this phone or computer, this page also shows it again. Still can't find it? <a class="mail" href="mailto:zerostart26@gmail.com">Contact me</a> and we'll look it up.</p></details>
 <details><summary>When am I paid?</summary><p>Once a month, for every payment that cleared that month. No hold. You choose PayPal, Cash App or Stripe.</p></details>
 <details><summary>When does a Basic sign-up start paying me?</summary><p>Basic has 30 days free, so your first share is in the monthly payout after their first charge clears on day 31.</p></details>
 <details><summary>What if someone signs up without my code?</summary><p>Send timestamped proof you contacted them before they signed up, and we'll review it.</p></details>
@@ -175,10 +175,11 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <h2>Sign up free</h2>
 <p>Fill this out and your 6-digit partner code shows up right away. Every partner is approved by hand, and your code starts working once you're approved.</p>
 <form class="form" id="signup" novalidate>
-<div><label for="f-name">Your name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
-<div><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
-<div><label for="f-phone">Phone</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" required></div>
-<div><label for="f-how">How will you find businesses?</label><textarea id="f-how" name="how" placeholder="For example: I know shop owners in my town, I post on Facebook groups, I walk into businesses" required></textarea></div>
+<div><label for="f-first">First name</label><input type="text" id="f-first" name="first" autocomplete="given-name" maxlength="60" required></div>
+<div><label for="f-last">Last name</label><input type="text" id="f-last" name="last" autocomplete="family-name" maxlength="60" required></div>
+<div><label for="f-birthday">Birthday</label><input type="date" id="f-birthday" name="birthday" autocomplete="bday" min="1900-01-01" required></div>
+<div><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" maxlength="200" required></div>
+<div><label for="f-phone">Phone (optional)</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" maxlength="30"></div>
 <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
 <label class="chk"><input type="checkbox" id="f-adult" required> I am 18 or older.</label>
 <label class="chk"><input type="checkbox" id="f-terms" required> <span>I agree to the <a class="mail" href="partner-terms.html" target="_blank" rel="noopener">Partner Terms</a> (opens in a new tab).</span></label>
@@ -190,6 +191,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <p style="font-weight:700;color:var(--cream)">You're signed up. Your partner code is:</p>
 <div class="code" id="mycode">------</div>
 <button class="copy" type="button" id="copycode">Copy code</button>
+<p style="margin-top:12px;font-size:15px" id="emailnote" hidden>We also emailed it to you. If you don't see it, check your spam folder.</p>
 <p style="margin-top:12px;font-size:15px">Write it down or take a screenshot. This page also remembers it on this phone or computer.</p>
 <p style="margin-top:14px;font-weight:700;color:var(--cream)">Your share link</p>
 <p style="font-size:15px;word-break:break-all"><a class="mail" id="mylink" href="https://builtlikethis.store/" target="_blank" rel="noopener">builtlikethis.store</a></p>
@@ -242,41 +244,44 @@ ans.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)re
 <script>
 {
 // Sign-ups are stored as responses in the ZeroStart partner application Google Form (Rose's davidrosellctable Google account).
-const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeQ9DHuxgaGs-ZaFEXM1QUO-9BMOial-7Kik8zdS2vxOtXaIw/formResponse';
-const F={name:'entry.761690723',email:'entry.1841660741',phone:'entry.1346741250',how:'entry.456754019',adult:'entry.1318277425',code:'entry.149555684'};
+const API='__EXEC_URL__';
 const KEY='zs_partner';
 const $=id=>document.getElementById(id);
 const form=$('signup'),done=$('done'),err=$('f-err'),go=$('f-go');
-function newCode(){const a=new Uint32Array(1);let n;do{crypto.getRandomValues(a);n=a[0]%1000000;}while(n<100000||a[0]>=4294000000);return String(n);}
-function show(rec,focus){form.hidden=true;done.hidden=false;$('mycode').textContent=rec.code;const u='https://builtlikethis.store/?ref='+rec.code;$('mylink').href=u;$('mylink').textContent='builtlikethis.store/?ref='+rec.code;if(focus)done.focus();}
+(function(){const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('f-birthday').max=t.toISOString().slice(0,10);})();
+function show(rec,focus){form.hidden=true;done.hidden=false;$('mycode').textContent=rec.code;const u='https://builtlikethis.store/?ref='+rec.code;$('mylink').href=u;$('mylink').textContent='builtlikethis.store/?ref='+rec.code;$('emailnote').hidden=!rec.emailed;if(focus)done.focus();}
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-if(saved&&/^\d{6}$/.test(saved.code))show(saved,false);
+if(saved&&/^\d{6}$/.test(saved.code)&&Number(saved.code)>=100001&&saved.v===2)show(saved,false);
 function fail(m,el){err.textContent=m;err.hidden=false;if(el)el.focus();}
+function reset(){busy=false;go.disabled=false;go.textContent='Sign up and get my code';}
 let busy=false;
 form.addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;err.hidden=true;
   const v=k=>$('f-'+k).value.trim();
-  if($('f-web').value)return; // bot trap
-  if(v('name').length<2)return fail('Enter your name.',$('f-name'));
+  if(!v('first'))return fail('Enter your first name.',$('f-first'));
+  if(!v('last'))return fail('Enter your last name.',$('f-last'));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v('birthday'))||v('birthday')>$('f-birthday').max||v('birthday')<'1900-01-01')return fail('Enter your birthday.',$('f-birthday'));
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return fail('Enter a working email address.',$('f-email'));
-  if(v('phone').replace(/\D/g,'').length<10)return fail('Enter a phone number with area code.',$('f-phone'));
-  if(v('how').length<3)return fail('Tell us how you will find businesses.',$('f-how'));
+  if(v('phone')&&v('phone').replace(/\D/g,'').length<10)return fail('Enter a phone number with area code, or leave it empty.',$('f-phone'));
   if(!$('f-adult').checked)return fail('You must be 18 or older to join.',$('f-adult'));
   if(!$('f-terms').checked)return fail('Check the box to agree to the Partner Terms.',$('f-terms'));
-  const code=newCode();
   const body=new URLSearchParams();
-  body.append(F.name,v('name'));body.append(F.email,v('email'));body.append(F.phone,v('phone'));
-  body.append(F.how,v('how'));body.append(F.adult,'Yes');body.append(F.code,code);
+  ['first','last','birthday','email','phone'].forEach(k=>body.append(k,v(k)));
+  body.append('website',$('f-web').value);
   busy=true;go.disabled=true;go.textContent='Signing you up...';
+  let res;
   try{
-    await fetch(FORM,{method:'POST',mode:'no-cors',body});
-    const rec={code,email:v('email'),at:new Date().toISOString()};
-    try{localStorage.setItem(KEY,JSON.stringify(rec));}catch(e){}
-    show(rec,true);
+    const r=await fetch(API,{method:'POST',body});
+    res=await r.json();
   }catch(x){
-    busy=false;go.disabled=false;go.textContent='Sign up and get my code';
-    fail('That didn\'t go through. Check your internet and try again. Still stuck? Text me using the link in Questions.');
+    reset();
+    return fail('That didn\'t go through. Check your internet and try again. Still stuck? Text me using the link in Questions.');
   }
+  if(!res||!res.ok){reset();return fail((res&&res.error)||'That didn\'t go through. Please try again.');}
+  if(!/^\d{6}$/.test(res.code||'')){reset();return;} // bot trap answer
+  const rec={v:2,code:res.code,emailed:!!res.emailed,at:new Date().toISOString()};
+  try{localStorage.setItem(KEY,JSON.stringify(rec));}catch(e){}
+  show(rec,true);
 });
 $('copylink').addEventListener('click',async()=>{const b=$('copylink');try{await navigator.clipboard.writeText($('mylink').href);b.textContent='Copied';}catch(e){b.textContent='Copy failed. Write it down.';}});
 $('copycode').addEventListener('click',async()=>{const b=$('copycode');try{await navigator.clipboard.writeText($('mycode').textContent);b.textContent='Copied';}catch(e){b.textContent='Copy failed. Write it down.';}});
