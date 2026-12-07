@@ -94,6 +94,7 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.01em;margin-b
 footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
 footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:var(--teal);text-decoration:none;font-weight:600}
+@media(max-width:600px){.wrap{padding:0 16px}.join{padding:26px 18px;border-radius:18px}.form .apply{width:100%;text-align:center}.code{font-size:40px}}
 @media(max-width:820px){.rates,.steps,.steps.five,.plans,.rules{grid-template-columns:1fr}nav{display:none}.hero{padding:56px 0 44px}}
 </style>
 </head>
@@ -180,7 +181,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <div><label for="f-how">How will you find businesses?</label><textarea id="f-how" name="how" placeholder="For example: I know shop owners in my town, I post on Facebook groups, I walk into businesses" required></textarea></div>
 <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
 <label class="chk"><input type="checkbox" id="f-adult" required> I am 18 or older.</label>
-<label class="chk"><input type="checkbox" id="f-terms" required> I agree to the&nbsp;<a class="mail" href="partner-terms.html">Partner Terms</a>.</label>
+<label class="chk"><input type="checkbox" id="f-terms" required> <span>I agree to the <a class="mail" href="partner-terms.html" target="_blank" rel="noopener">Partner Terms</a> (opens in a new tab).</span></label>
 <p style="font-size:14px">Don't put a social security number, tax number or bank details here. We collect payout details privately after you're approved.</p>
 <p class="err" id="f-err" role="alert" hidden></p>
 <button class="apply" type="submit" id="f-go">Sign up and get my code</button>
@@ -247,8 +248,9 @@ function show(rec,focus){form.hidden=true;done.hidden=false;$('mycode').textCont
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
 if(saved&&/^\d{6}$/.test(saved.code))show(saved,false);
 function fail(m,el){err.textContent=m;err.hidden=false;if(el)el.focus();}
+let busy=false;
 form.addEventListener('submit',async e=>{
-  e.preventDefault();err.hidden=true;
+  e.preventDefault();if(busy)return;err.hidden=true;
   const v=k=>$('f-'+k).value.trim();
   if($('f-web').value)return; // bot trap
   if(v('name').length<2)return fail('Enter your name.',$('f-name'));
@@ -261,15 +263,15 @@ form.addEventListener('submit',async e=>{
   const body=new URLSearchParams();
   body.append(F.name,v('name'));body.append(F.email,v('email'));body.append(F.phone,v('phone'));
   body.append(F.how,v('how'));body.append(F.adult,'Yes');body.append(F.code,code);
-  go.disabled=true;go.textContent='Signing you up...';
+  busy=true;go.disabled=true;go.textContent='Signing you up...';
   try{
     await fetch(FORM,{method:'POST',mode:'no-cors',body});
     const rec={code,email:v('email'),at:new Date().toISOString()};
     try{localStorage.setItem(KEY,JSON.stringify(rec));}catch(e){}
     show(rec,true);
   }catch(x){
-    go.disabled=false;go.textContent='Sign up and get my code';
-    fail('That didn\'t go through. Check your internet and try again.');
+    busy=false;go.disabled=false;go.textContent='Sign up and get my code';
+    fail('That didn\'t go through. Check your internet and try again. Still stuck? Text me using the link in Questions.');
   }
 });
 $('copycode').addEventListener('click',async()=>{const b=$('copycode');try{await navigator.clipboard.writeText($('mycode').textContent);b.textContent='Copied';}catch(e){b.textContent='Copy failed. Write it down.';}});
