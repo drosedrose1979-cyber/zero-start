@@ -238,7 +238,7 @@ ans.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)re
 {
 // Sign-ups are stored as responses in the ZeroStart partner application Google Form (Rose's davidrosellctable Google account).
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeQ9DHuxgaGs-ZaFEXM1QUO-9BMOial-7Kik8zdS2vxOtXaIw/formResponse';
-const F={name:'entry.761690723',email:'entry.1841660741',phone:'entry.1346741250',how:'entry.456754019',adult:'entry.1318277425',code:'entry.149555684'};
+const F={name:'entry.761690723',email:'entry.1841660741',phone:'entry.1346741250',how:'entry.456754019',adult:'entry.1318277425',code:'entry.149555684',ref:'entry.19990791'};
 const KEY='zs_partner';
 const $=id=>document.getElementById(id);
 const form=$('signup'),done=$('done'),err=$('f-err'),go=$('f-go');
@@ -263,7 +263,7 @@ form.addEventListener('submit',async e=>{
   const code=newCode();
   const body=new URLSearchParams();
   body.append(F.name,v('name'));body.append(F.email,v('email'));body.append(F.phone,v('phone'));
-  body.append(F.how,v('how')+(ref?'\n\nReferred by partner code: '+ref:''));body.append(F.adult,'Yes');body.append(F.code,code);
+  body.append(F.how,v('how'));if(ref)body.append(F.ref,ref);body.append(F.adult,'Yes');body.append(F.code,code);
   busy=true;go.disabled=true;go.textContent='Signing you up...';
   try{
     await fetch(FORM,{method:'POST',mode:'no-cors',body});
