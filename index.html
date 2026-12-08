@@ -67,6 +67,16 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.01em;margin-b
 .join{background:var(--ink);color:var(--cream);border-radius:22px;padding:44px}
 .join h2{color:var(--cream)}
 .join p{color:#C9D3D0;max-width:620px}
+.ad{max-width:300px;margin:24px 0 28px}
+.adplay{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;aspect-ratio:9/16;border:0;border-radius:18px;background:#000 center/cover no-repeat;color:#fff;font:inherit;cursor:pointer;overflow:hidden;padding:16px;text-align:center}
+.adplay:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.adplay>*{position:relative}
+.adplay i{display:flex;width:72px;height:72px;border-radius:50%;background:#fff;align-items:center;justify-content:center}
+.adplay i:after{content:"";margin-left:6px;border-left:22px solid #000;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.adplay span{font-weight:700;font-size:16px}
+.adplay small{font-size:15px;color:#eee}
+.ad video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;object-fit:contain}
+.ad figcaption{margin-top:10px;font-size:15px;color:#C9D3D0}
 .apply{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px;min-height:44px}
 .apply:focus-visible{outline:3px solid #7FD3CC;outline-offset:3px}
 .faq a.mail{color:var(--teal);font-weight:700}
@@ -184,6 +194,10 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <section id="apply"><div class="wrap"><div class="join">
 <h2>Sign up free</h2>
 <p>Fill this out and your 6-digit partner code shows up right away. Every partner is approved by hand, and your code starts working once you're approved.</p>
+<figure class="ad">
+<button class="adplay" type="button" data-src="callie-partner-ad.mp4" data-poster="callie-partner-ad.jpg" style="background-image:url(callie-partner-ad.jpg)" aria-label="Play the partner program video, 49 seconds"><i></i><span>Tap to play</span><small>49 seconds. Plays only when you tap.</small></button>
+<figcaption>Earnings depend on the businesses you refer.</figcaption>
+</figure>
 <form class="form" id="signup" novalidate>
 <div><label for="f-first">First name</label><input type="text" id="f-first" name="first" autocomplete="given-name" maxlength="60" required></div>
 <div><label for="f-last">Last name</label><input type="text" id="f-last" name="last" autocomplete="family-name" maxlength="60" required></div>
@@ -301,6 +315,10 @@ form.addEventListener('submit',async e=>{
 $('copylink').addEventListener('click',async()=>{const b=$('copylink');try{await navigator.clipboard.writeText($('mylink').href);b.textContent='Copied';}catch(e){b.textContent='Copy failed. Write it down.';}});
 $('copycode').addEventListener('click',async()=>{const b=$('copycode');try{await navigator.clipboard.writeText($('mycode').textContent);b.textContent='Copied';}catch(e){b.textContent='Copy failed. Write it down.';}});
 }
+</script>
+<script>
+// Partner video: nothing but the poster loads until the visitor taps.
+document.querySelectorAll('.adplay').forEach(b=>b.addEventListener('click',()=>{const v=document.createElement('video');v.src=b.dataset.src;v.poster=b.dataset.poster;v.controls=true;v.playsInline=true;v.preload='none';b.replaceWith(v);v.play();}));
 </script>
 </body>
 </html>
