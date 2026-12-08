@@ -177,6 +177,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <div><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
 <div><label for="f-phone">Phone</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" required></div>
 <div><label for="f-how">How will you find businesses?</label><textarea id="f-how" name="how" placeholder="For example: I know shop owners in my town, I post on Facebook groups, I walk into businesses" required></textarea></div>
+<div><label for="f-ref">Referred by: their 6-digit partner code (optional)</label><input type="text" id="f-ref" name="ref" inputmode="numeric" maxlength="6" placeholder="123456" pattern="[0-9]{6}"></div>
 <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
 <label class="chk"><input type="checkbox" id="f-adult" required> I am 18 or older.</label>
 <label class="chk"><input type="checkbox" id="f-terms" required> <span>I agree to the <a class="mail" href="partner-terms.html" target="_blank" rel="noopener">Partner Terms</a> (opens in a new tab).</span></label>
@@ -255,12 +256,14 @@ form.addEventListener('submit',async e=>{
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return fail('Enter a working email address.',$('f-email'));
   if(v('phone').replace(/\D/g,'').length<10)return fail('Enter a phone number with area code.',$('f-phone'));
   if(v('how').length<3)return fail('Tell us how you will find businesses.',$('f-how'));
+  const ref=v('ref').replace(/\D/g,'');
+  if(v('ref')&&ref.length!==6)return fail('A partner code is 6 digits. Leave it empty if no one referred you.',$('f-ref'));
   if(!$('f-adult').checked)return fail('You must be 18 or older to join.',$('f-adult'));
   if(!$('f-terms').checked)return fail('Check the box to agree to the Partner Terms.',$('f-terms'));
   const code=newCode();
   const body=new URLSearchParams();
   body.append(F.name,v('name'));body.append(F.email,v('email'));body.append(F.phone,v('phone'));
-  body.append(F.how,v('how'));body.append(F.adult,'Yes');body.append(F.code,code);
+  body.append(F.how,v('how')+(ref?'\n\nReferred by partner code: '+ref:''));body.append(F.adult,'Yes');body.append(F.code,code);
   busy=true;go.disabled=true;go.textContent='Signing you up...';
   try{
     await fetch(FORM,{method:'POST',mode:'no-cors',body});
