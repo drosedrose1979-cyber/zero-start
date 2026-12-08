@@ -261,7 +261,7 @@ const F={name:'entry.761690723',email:'entry.1841660741',phone:'entry.1346741250
 const KEY='zs_partner';
 const $=id=>document.getElementById(id);
 const form=$('signup'),done=$('done'),err=$('f-err'),go=$('f-go');
-function newCode(){const a=new Uint32Array(1);let n;do{crypto.getRandomValues(a);n=a[0]%1000000;}while(n<100000||a[0]>=4294000000);return String(n);}
+function newCode(){const a=new Uint32Array(1);do{crypto.getRandomValues(a);}while(a[0]>=4294400000);return String(100000+a[0]%800000);} // 100000-899999; 900000 and up are business numbers
 function show(rec,focus){form.hidden=true;done.hidden=false;$('mycode').textContent=rec.code;const u='https://builtlikethis.store/?ref='+rec.code;$('mylink').href=u;$('mylink').textContent='builtlikethis.store/?ref='+rec.code;if(focus)done.focus();}
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
 if(saved&&/^\d{6}$/.test(saved.code))show(saved,false);
