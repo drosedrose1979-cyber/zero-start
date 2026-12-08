@@ -132,7 +132,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <div class="steps five">
 <div class="step"><b>1</b><h3>Sign up free</h3><p>Fill out the short form at the bottom of this page. It takes about 2 minutes.</p></div>
 <div class="step"><b>2</b><h3>Get your code</h3><p>Your 6-digit partner code shows on screen right away. Save it. It starts working once we approve you by hand.</p></div>
-<div class="step"><b>3</b><h3>Share your code</h3><p>Tell local businesses about our websites and give them your code. They enter it when they sign up, so they're tied to you.</p></div>
+<div class="step"><b>3</b><h3>Share your code</h3><p>Tell local businesses about our websites and send them your share link, or give them your code to type in. Either way they're tied to you.</p></div>
 <div class="step"><b>4</b><h3>They sign up</h3><p>They start 30 days free. You start earning when their first payment clears.</p></div>
 <div class="step"><b>5</b><h3>You get paid</h3><p>Once a month, for every payment that cleared, by PayPal, Cash App or Stripe. You choose. No hold.</p></div>
 </div>
@@ -190,9 +190,13 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <div class="code" id="mycode">------</div>
 <button class="copy" type="button" id="copycode">Copy code</button>
 <p style="margin-top:12px;font-size:15px">Write it down or take a screenshot. This page also remembers it on this phone or computer.</p>
+<p style="margin-top:14px;font-weight:700;color:var(--cream)">Your share link</p>
+<p style="font-size:15px;word-break:break-all"><a class="mail" id="mylink" href="https://builtlikethis.store/" target="_blank" rel="noopener">builtlikethis.store</a></p>
+<button class="copy" type="button" id="copylink">Copy link</button>
+<p style="margin-top:8px;font-size:15px">Send this link to a business. It fills in your code at checkout for them.</p>
 <ol>
 <li>We review your sign-up by hand and contact you by email or text.</li>
-<li>Once you're approved, your code is active. Give it to businesses and tell them to enter it when they sign up.</li>
+<li>Once you're approved, your code is active. Send businesses your share link, or tell them to type your code when they sign up.</li>
 <li>When they pay, you get your share every month they stay.</li>
 </ol>
 </div>
@@ -243,7 +247,7 @@ const KEY='zs_partner';
 const $=id=>document.getElementById(id);
 const form=$('signup'),done=$('done'),err=$('f-err'),go=$('f-go');
 function newCode(){const a=new Uint32Array(1);let n;do{crypto.getRandomValues(a);n=a[0]%1000000;}while(n<100000||a[0]>=4294000000);return String(n);}
-function show(rec,focus){form.hidden=true;done.hidden=false;$('mycode').textContent=rec.code;if(focus)done.focus();}
+function show(rec,focus){form.hidden=true;done.hidden=false;$('mycode').textContent=rec.code;const u='https://builtlikethis.store/?ref='+rec.code;$('mylink').href=u;$('mylink').textContent='builtlikethis.store/?ref='+rec.code;if(focus)done.focus();}
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
 if(saved&&/^\d{6}$/.test(saved.code))show(saved,false);
 function fail(m,el){err.textContent=m;err.hidden=false;if(el)el.focus();}
@@ -276,6 +280,7 @@ form.addEventListener('submit',async e=>{
   }
 });
 $('copycode').addEventListener('click',async()=>{const b=$('copycode');try{await navigator.clipboard.writeText($('mycode').textContent);b.textContent='Copied';}catch(e){b.textContent='Copy failed. Write it down.';}});
+$('copylink').addEventListener('click',async()=>{const b=$('copylink');try{await navigator.clipboard.writeText($('mylink').href);b.textContent='Copied';}catch(e){b.textContent='Copy failed. Write it down.';}});
 }
 </script>
 </body>
