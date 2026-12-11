@@ -25,6 +25,15 @@ ul{margin:0 0 12px 22px}
 li{margin:4px 0}
 main a{color:var(--teal);font-weight:600}
 .blank{background:#FFE8A3;padding:1px 6px;border-radius:4px}
+.cform{display:grid;gap:14px;max-width:560px;margin:8px 0 20px}
+.cform label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.cform input[type=text],.cform input[type=email],.cform textarea{width:100%;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:44px}
+.cform textarea{min-height:120px;resize:vertical}
+.cform button{border:0;cursor:pointer;justify-self:start;background:var(--teal);color:#fff;font:800 16px 'Plus Jakarta Sans',system-ui,sans-serif;padding:14px 26px;border-radius:999px;min-height:44px}
+.cform button:focus-visible{outline:3px solid #7FD3CC;outline-offset:3px}
+.cform button:disabled{opacity:.7;cursor:default}
+.cform .msg{font-size:15px;font-weight:600;min-height:1.4em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
 footer .wrap{max-width:1040px}
 footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -50,7 +59,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 
 <h2>3. Cancelling</h2>
 <ul><li>Cancel any time. All payments are final. We do not give refunds.</li>
-<li>To cancel, <a href="mailto:zerostart26@gmail.com">Contact me</a> by email, or <a href="sms:+15135998815">Text me</a> (text only, no calls). Cancelling stops future charges.</li>
+<li>To cancel, send a message through the <a href="#contact">contact form</a> on this page. Cancelling stops future charges.</li>
 <li>Your site stays up until the end of the month you've paid for, then comes down.</li></ul>
 
 <h2>4. If a payment fails</h2>
@@ -74,12 +83,44 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <p>The service is provided as it is. To the extent the law allows, our total responsibility to you is limited to what you paid us in the 3 months before the problem.</p>
 
 <h2>10. Law and contact</h2>
-<p>These terms are governed by the laws of the State of Ohio. Questions? <a href="mailto:zerostart26@gmail.com">Contact me</a> by email, or <a href="sms:+15135998815">Text me</a> (text only, no calls).</p>
-<p style="font-size:13px;margin-top:32px;opacity:.75">If you want to buy your site, contact us and we can come to an agreement.</p>
+<p>These terms are governed by the laws of the State of Ohio. Questions? Send a message through the contact form on this page. We'll answer by email.</p>
+<div id="contact">
+<form id="cf" class="cform" novalidate>
+<div><label for="c-name">Name</label><input type="text" id="c-name" name="name" maxlength="100" required autocomplete="name"></div>
+<div><label for="c-email">Email</label><input type="email" id="c-email" name="email" maxlength="200" required autocomplete="email"></div>
+<div><label for="c-message">Message</label><textarea id="c-message" name="message" maxlength="4000" required></textarea></div>
+<input class="hp" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="source" value="zerostart.org">
+<button type="submit">Send</button>
+<p class="msg" id="cfmsg" role="status" aria-live="polite"></p>
+</form>
+</div>
+<p style="font-size:13px;margin-top:32px;opacity:.75">If you want to buy your site, send a message through the <a href="#contact">contact form</a> and we can come to an agreement.</p>
 </div></main>
 <footer><div class="wrap"><div class="row"><div>ZeroStart, the partner program for Built Like This</div>
-<div class="links"><a href="partner-terms.html">Partner Terms</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div></div>
+<div class="links"><a href="#contact">Contact</a> · <a href="partner-terms.html">Partner Terms</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div></div>
 <p style="margin-top:12px">Cancel any time. All payments are final.</p></div></footer>
+<script>
+{
+const CONTACT_API='https://script.google.com/macros/s/AKfycbzbX_Pof0m_s62GXmBZBcsvbwxd_GXGLX6_v3HxQM9wrByASctFcKBkAh7MMXwyILtq/exec';
+const f=document.getElementById('cf');
+const say=t=>{document.getElementById('cfmsg').textContent=t};
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const btn=f.querySelector('button');
+  if(btn.disabled)return;
+  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.message.value.trim()){say('Fill in your name, a real email and a message.');return}
+  say('Sending...');
+  btn.disabled=true;
+  const body=new URLSearchParams({form:'contact',name:f.name.value,email:f.email.value,message:f.message.value,heard_from:'',honeypot:f.honeypot.value,source:f.source.value||'zerostart.org'});
+  fetch(CONTACT_API,{method:'POST',body}).then(r=>r.json()).then(res=>{
+    if(res.ok){f.reset();say('Sent. We answer by email.')}
+    else{say(res.error||"That didn't go through. Please try again.")}
+    btn.disabled=false;
+  }).catch(()=>{say("That didn't go through. Please try again.");btn.disabled=false});
+});
+}
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "39729ac3e2514e48919d5478ffdc2e69"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

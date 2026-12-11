@@ -96,6 +96,14 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.01em;margin-b
 .form button{border:0;cursor:pointer;font:800 16px 'Plus Jakarta Sans',system-ui,sans-serif;justify-self:start}
 .form .err{color:#FFB4A8;font-weight:600;font-size:15px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform{display:grid;gap:14px;max-width:560px}
+.cform label{display:block;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:6px}
+.cform input[type=text],.cform input[type=email],.cform textarea{width:100%;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:44px}
+.cform textarea{min-height:120px;resize:vertical}
+.cform button{border:0;cursor:pointer;background:var(--teal);color:#fff;font:800 16px 'Plus Jakarta Sans',system-ui,sans-serif;padding:14px 26px;border-radius:999px;min-height:44px;justify-self:start}
+.cform button:focus-visible{outline:3px solid #7FD3CC;outline-offset:3px}
+.cform button:disabled{opacity:.7;cursor:default}
+.cform .msg{font-size:15px;font-weight:600;color:var(--ink);min-height:1.4em}
 .done{background:#1E2E2B;border:1px solid #3A4A47;border-radius:18px;padding:26px;margin-top:22px;max-width:560px}
 .code{font-size:48px;font-weight:800;letter-spacing:.12em;color:#7FD3CC;margin:6px 0 10px}
 .copy{background:var(--cream);color:var(--ink);border:0;border-radius:999px;padding:10px 18px;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;min-height:44px}
@@ -110,7 +118,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 </head>
 <body>
 <header><div class="wrap"><div class="mark">ZERO<span>START</span></div>
-<nav><a href="#earn">What you earn</a><a href="#how">How it works</a><a href="#plans">Price</a><a href="#rules">Rules</a><a href="#faq">Questions</a></nav></div></header>
+<nav><a href="#earn">What you earn</a><a href="#how">How it works</a><a href="#plans">Price</a><a href="#rules">Rules</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav></div></header>
 
 <div class="hero"><div class="wrap">
 <div class="eyebrow">Affiliate program</div>
@@ -134,6 +142,16 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <div class="rate top"><div class="n">10 or more customers</div><div class="p">41%</div><div class="small">of each payment</div></div>
 </div>
 <p class="note">Your share is figured on each payment after the card fee. Your rate covers all your customers: reach 10 and you earn 41% on every one. These are rates, not a promise of what you'll earn.</p>
+<div id="override" style="margin-top:40px">
+<h3 style="font-size:22px">Bring in another partner: the referral override</h3>
+<p class="sub">If you bring another partner into the program, you also earn a small extra share of the payments made by the businesses they refer. It comes only from real payments, and it's on top of what they earn, not taken from it.</p>
+<div class="rates">
+<div class="rate"><div class="n">Lower of your two tiers is Tier 1 (1 to 4 customers)</div><div class="p">1%</div><div class="small">of each payment</div></div>
+<div class="rate"><div class="n">Lower of your two tiers is Tier 2 (5 to 9 customers)</div><div class="p">1.5%</div><div class="small">of each payment</div></div>
+<div class="rate top"><div class="n">Both of you are Tier 3 (10 or more customers)</div><div class="p">2%</div><div class="small">of each payment</div></div>
+</div>
+<p class="note">The lower of your two tiers sets the rate. If either of you has no active, paying businesses that month, the override is 0. You're never paid just for bringing someone in, and nothing is paid on a free trial. The partner you bring in is tied to you only if they enter your partner code when they apply. Paid only after the business's payment clears. Figured after the card fee, like your own share. These are rates, not a promise of what you'll earn. Full terms are in the <a href="partner-terms.html">Partner Terms</a>.</p>
+</div>
 </div></section>
 
 <section id="how" class="alt"><div class="wrap">
@@ -173,11 +191,25 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <h2>Questions</h2>
 <details><summary>Does it cost anything to join?</summary><p>No. Joining is free.</p></details>
 <details><summary>What is my partner code?</summary><p>A 6-digit number that's yours alone. You get it on screen the moment you sign up. Businesses enter it when they sign up, and that's how we know they came from you. It starts working once we approve you.</p></details>
-<details><summary>I lost my code. What do I do?</summary><p>If you signed up on this phone or computer, come back to this page and it shows your code again. Otherwise <a class="mail" href="mailto:zerostart26@gmail.com">contact me</a> and we'll look it up.</p></details>
+<details><summary>I lost my code. What do I do?</summary><p>If you signed up on this phone or computer, come back to this page and it shows your code again. Otherwise <a class="mail" href="#contact">use the contact form</a> and we'll look it up.</p></details>
 <details><summary>When am I paid?</summary><p>Once a month, for every payment that cleared that month. No hold. You choose PayPal, Cash App or Stripe.</p></details>
 <details><summary>When does a sign-up start paying me?</summary><p>Every business starts with 30 days free, so your first share is in the monthly payout after their first charge clears on day 31.</p></details>
 <details><summary>What if someone signs up without my code?</summary><p>Send timestamped proof you contacted them before they signed up, and we'll review it.</p></details>
-<details><summary>How can I contact you?</summary><p><a class="mail" href="mailto:zerostart26@gmail.com">Contact me</a> by email. Have a customer ready to sign up? <a class="mail" href="sms:+15135998815">Text me</a> right away. Text only, no calls.</p></details>
+<details><summary>How can I contact you?</summary><p>Send a message through the <a class="mail" href="#contact">contact form</a>. We'll answer by email.</p></details>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+<h2>Contact</h2>
+<p class="sub">Send a message and we'll answer by email.</p>
+<form id="cf" class="cform" novalidate>
+<div><label for="c-name">Name</label><input type="text" id="c-name" name="name" maxlength="100" required autocomplete="name"></div>
+<div><label for="c-email">Email</label><input type="email" id="c-email" name="email" maxlength="200" required autocomplete="email"></div>
+<div><label for="c-message">Message</label><textarea id="c-message" name="message" maxlength="4000" required></textarea></div>
+<input class="hp" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="source" value="zerostart.org">
+<button type="submit">Send</button>
+<p class="msg" id="cfmsg" role="status" aria-live="polite"></p>
+</form>
 </div></section>
 
 <section id="apply"><div class="wrap"><div class="join">
@@ -210,7 +242,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <button class="copy" type="button" id="copylink">Copy link</button>
 <p style="margin-top:8px;font-size:15px">Send this link to a business. It fills in your code at checkout for them.</p>
 <ol>
-<li>We review your sign-up by hand and contact you by email or text.</li>
+<li>We review your sign-up by hand and contact you by email.</li>
 <li>Once you're approved, your code is active. Send businesses your share link, or tell them to type your code when they sign up.</li>
 <li>When they pay, you get your share every month they stay.</li>
 </ol>
@@ -219,7 +251,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 
 <footer><div class="wrap"><div class="row">
 <div>ZeroStart, the partner program for Built Like This</div>
-<div><a href="partner-terms.html">Partner Terms</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div>
+<div><a href="#contact">Contact</a> · <a href="partner-terms.html">Partner Terms</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div>
 </div><p style="margin-top:12px">Cancel any time. All payments are final.</p></div></footer>
 <button class="hbtn" id="hbtn" aria-expanded="false" aria-controls="hpanel">Questions?</button>
 <div class="hpanel" id="hpanel" hidden role="dialog" aria-label="Quick answers">
@@ -231,6 +263,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 {
 const QA=[
 ["How much can I earn?","You earn a share of every payment your businesses make, every month they stay. 1 to 4 active paying customers: 23%. 5 to 9: 32%. 10 or more: 41%, on all of them. Figured after the card fee. These are rates, not a promise of what you'll earn.","#earn"],
+["What is the referral override?","If you bring in another partner, you also earn an extra 1% to 2% of each payment made by the businesses they refer. The lower of your two tiers sets it: Tier 1 (1 to 4 customers) 1%, Tier 2 (5 to 9) 1.5%, both Tier 3 (10 or more) 2%. If either of you has no active paying businesses that month, it's 0. Paid only after the business's payment clears. These are rates, not a promise of what you'll earn.","#override"],
 ["Does it cost anything to join?","No. Joining is free.","#how"],
 ["Who can join?","Anyone 18 or older. Every partner is approved by hand.","#apply"],
 ["How do I join?","Fill out the sign-up form at the bottom of the page. Your 6-digit partner code shows up right away, and it starts working once we approve you by hand.","#apply"],
@@ -239,7 +272,7 @@ const QA=[
 ["When does a sign-up start paying me?","Every business starts with 30 days free, so your first share is in the monthly payout after their first charge clears on day 31.","#plans"],
 ["What do the businesses pay?","$99.99 a month after 30 days free, card required. Your code doesn't change their price.","#plans"],
 ["What if a payment is refunded?","If a payment you were paid on is refunded or charged back, you give back half your commission on it, from your next payout.","#rules"],
-["How can I contact you?","<a href=\"mailto:zerostart26@gmail.com\">Contact me</a> by email. Have a customer ready to sign up? <a href=\"sms:+15135998815\">Text me</a> right away. Text only, no calls.",""]
+["How can I contact you?","Send a message through the contact form. We'll answer by email.","#contact"]
 ];
 const btn=document.getElementById('hbtn'),pan=document.getElementById('hpanel'),ans=document.getElementById('hans'),list=document.getElementById('hlist');
 list.innerHTML=QA.map((q,i)=>'<button class="hq" data-i="'+i+'">'+q[0]+'</button>').join('');
@@ -291,7 +324,7 @@ form.addEventListener('submit',async e=>{
     show(rec,true);
   }catch(x){
     busy=false;go.disabled=false;go.textContent='Sign up and get my code';
-    fail('That didn\'t go through. Check your internet and try again. Still stuck? Text me using the link in Questions.');
+    fail('That didn\'t go through. Check your internet and try again. Still stuck? Use the contact form on this page.');
   }
 });
 $('copycode').addEventListener('click',async()=>{const b=$('copycode');try{await navigator.clipboard.writeText($('mycode').textContent);b.textContent='Copied';}catch(e){b.textContent='Copy failed. Write it down.';}});
@@ -301,6 +334,27 @@ $('copylink').addEventListener('click',async()=>{const b=$('copylink');try{await
 <script>
 // Partner video: nothing but the poster loads until the visitor taps.
 document.querySelectorAll('.adplay').forEach(b=>b.addEventListener('click',()=>{const v=document.createElement('video');v.src=b.dataset.src;v.poster=b.dataset.poster;v.controls=true;v.playsInline=true;v.preload='none';b.replaceWith(v);v.play();}));
+</script>
+<script>
+{
+const CONTACT_API='https://script.google.com/macros/s/AKfycbzbX_Pof0m_s62GXmBZBcsvbwxd_GXGLX6_v3HxQM9wrByASctFcKBkAh7MMXwyILtq/exec';
+const f=document.getElementById('cf');
+const say=t=>{document.getElementById('cfmsg').textContent=t};
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const btn=f.querySelector('button');
+  if(btn.disabled)return;
+  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.message.value.trim()){say('Fill in your name, a real email and a message.');return}
+  say('Sending...');
+  btn.disabled=true;
+  const body=new URLSearchParams({form:'contact',name:f.name.value,email:f.email.value,message:f.message.value,heard_from:'',honeypot:f.honeypot.value,source:f.source.value||'zerostart.org'});
+  fetch(CONTACT_API,{method:'POST',body}).then(r=>r.json()).then(res=>{
+    if(res.ok){f.reset();say('Sent. We answer by email.')}
+    else{say(res.error||"That didn't go through. Please try again.")}
+    btn.disabled=false;
+  }).catch(()=>{say("That didn't go through. Please try again.");btn.disabled=false});
+});
+}
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "39729ac3e2514e48919d5478ffdc2e69"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
