@@ -24,6 +24,14 @@ p{margin:0 0 12px}
 ul{margin:0 0 12px 22px}
 li{margin:4px 0}
 main a{color:var(--teal);font-weight:600}
+.cform{display:grid;gap:12px;max-width:560px;margin-top:8px}
+.cform label{display:grid;gap:6px;font-weight:700;font-size:15px;color:var(--ink)}
+.cform input[type=text],.cform input[type=email],.cform textarea{width:100%;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:44px}
+.cform textarea{min-height:120px;resize:vertical}
+.cform button{justify-self:start;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:800 16px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;min-height:44px}
+.cform button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.cform .msg{min-height:22px;font-size:15px;font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .blank{background:#FFE8A3;padding:1px 6px;border-radius:4px}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
 footer .wrap{max-width:1040px}
@@ -43,8 +51,8 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <p>Only Built Like This sees your answers. We don't share them with other partners or sell them. We use them to review your application and contact you about it.</p>
 <p>Don't put a social security number, W-9 or bank details on the form.</p>
 
-<h2>2. Email and texts</h2>
-<p>If you email or text us, we get your email address or phone number and what you send. We use it only to answer you.</p>
+<h2>2. Contact form</h2>
+<p>If you send a message through the contact form, we get your name, email address and message. We use them only to answer you. The form is handled by Google Apps Script, so the message is stored on Google's servers.</p>
 
 <h2>3. Visiting this site</h2>
 <ul><li>This site sets no cookies and runs no ads. We count visits with Cloudflare Web Analytics, which uses no cookies and collects no personal data. We see totals only, such as visits per day and where visits came from.</li>
@@ -54,7 +62,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <p>Businesses that sign up give us their business name, their name, email, phone, and the photos and details for their site. Stripe handles card payments. We see the card brand, last 4 digits and whether a payment went through, never the full number. Approved partners choose PayPal, Cash App or Stripe for payouts. We collect payout details and the W-9 privately after approval, never on the application form, and share them only with the payout service the partner picks.</p>
 
 <h2>5. Who we share it with</h2>
-<ul><li>Google, which stores application answers and our email.</li>
+<ul><li>Google, which stores application answers and contact form messages.</li>
 <li>Stripe, to take customer payments.</li>
 <li>PayPal, Cash App or Stripe, whichever a partner picks, to pay that partner.</li>
 <li>A partner who referred a business sees that business's name and account status only.</li>
@@ -67,17 +75,47 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <li>Applications from people we don't approve: 90 days, then we delete them.</li></ul>
 
 <h2>7. Your choices</h2>
-<p>To see, correct or delete your information, <a href="mailto:zerostart26@gmail.com">Contact me</a> by email, or <a href="sms:+15135998815">Text me</a> (text only, no calls). We answer within 30 days. Some payment and tax records must be kept even if you ask us to delete them.</p>
+<p>To see, correct or delete your information, use the <a href="#contact">contact form</a> on this page. We answer within 30 days. Some payment and tax records must be kept even if you ask us to delete them.</p>
 
 <h2>8. Children</h2>
 <p>Our service is for businesses and adults. Partners must be 18 or older. We don't knowingly collect information from children under 13.</p>
 
 <h2>9. Changes</h2>
 <p>We post changes here with a new date. If a change is big, we email customers and partners first.</p>
+<h2 id="contact">Contact</h2>
+<p>Send a message and we'll answer by email.</p>
+<form class="cform" id="cf" method="POST" action="https://script.google.com/macros/s/AKfycbzbX_Pof0m_s62GXmBZBcsvbwxd_GXGLX6_v3HxQM9wrByASctFcKBkAh7MMXwyILtq/exec" novalidate>
+<input type="hidden" name="form" value="contact">
+<input type="hidden" name="heard_from" value="">
+<input type="hidden" name="source" value="zerostart.org">
+<label>Name<input type="text" name="name" maxlength="100" autocomplete="name" required></label>
+<label>Email<input type="email" name="email" maxlength="200" autocomplete="email" required></label>
+<label>Message<textarea name="message" maxlength="4000" required></textarea></label>
+<input class="hp" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Send</button>
+<div class="msg" id="cfmsg" aria-live="polite"></div>
+</form>
 </div></main>
 <footer><div class="wrap"><div class="row"><div>ZeroStart, the partner program for Built Like This</div>
-<div class="links"><a href="partner-terms.html">Partner Terms</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div></div>
+<div class="links"><a href="#contact">Contact</a> · <a href="partner-terms.html">Partner Terms</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div></div>
 <p style="margin-top:12px">Cancel any time. All payments are final.</p></div></footer>
+<script>
+{
+const CONTACT_API='https://script.google.com/macros/s/AKfycbzbX_Pof0m_s62GXmBZBcsvbwxd_GXGLX6_v3HxQM9wrByASctFcKBkAh7MMXwyILtq/exec';
+const f=document.getElementById('cf');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const m=document.getElementById('cfmsg');
+  const say=t=>{m.textContent=t};
+  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.message.value.trim()){say('Fill in your name, a real email and a message.');return}
+  say('Sending…');
+  const body=new URLSearchParams({form:'contact',name:f.name.value.trim(),email:f.email.value.trim(),message:f.message.value.trim(),heard_from:f.heard_from.value,honeypot:f.honeypot.value,source:f.source.value});
+  fetch(CONTACT_API,{method:'POST',body}).then(r=>r.json()).then(res=>{
+    if(res.ok){f.reset();say('Sent. We answer by email.')}else{say(res.error||"That didn't go through. Please try again.")}
+  }).catch(()=>say("That didn't go through. Please try again."));
+});
+}
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "39729ac3e2514e48919d5478ffdc2e69"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
