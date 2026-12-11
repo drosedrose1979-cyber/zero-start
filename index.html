@@ -109,11 +109,17 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.01em;margin-b
 .copy{background:var(--cream);color:var(--ink);border:0;border-radius:999px;padding:10px 18px;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;min-height:44px}
 .done ol{margin:12px 0 0 20px;color:#C9D3D0}.done li{padding:3px 0}
 .blank{background:#FFE8A3;color:#3B2F00;padding:2px 6px;border-radius:4px;font-weight:600}
+.watch{background:#0a0a0a;color:#fff;border-top:1px solid #c9a84c}
+.watch h2{color:#fff;text-align:center}
+.watch h2 span{color:#c9a84c}
+.watch-frame{max-width:900px;width:100%;margin:22px auto 0}
+.watch video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#000;object-fit:contain;border:1px solid rgba(201,168,76,.55)}
+.watch-cap{max-width:720px;margin:16px auto 0;text-align:center;font-size:13px;line-height:1.5;color:rgba(255,255,255,.68)}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
 footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:var(--teal);text-decoration:none;font-weight:600}
 @media(max-width:600px){.wrap{padding:0 16px}.join{padding:26px 18px;border-radius:18px}.form .apply{width:100%;text-align:center}.code{font-size:40px}}
-@media(max-width:820px){.rates,.steps,.steps.five,.plans,.rules{grid-template-columns:1fr}nav{display:none}.hero{padding:56px 0 44px}}
+@media(max-width:820px){.rates,.steps,.steps.five,.plans,.rules{grid-template-columns:1fr}nav{display:none}.hero{padding:56px 0 44px}.watch{padding:44px 0 108px}.watch video{border-radius:14px}}
 </style>
 </head>
 <body>
@@ -132,6 +138,16 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <li>When they sign up with your code and pay, you get your share every month they stay.</li>
 </ol></div>
 </div></div>
+
+<section class="watch" aria-labelledby="watch-heading"><div class="wrap">
+<h2 id="watch-heading"><span>Watch:</span> how ZeroStart works</h2>
+<div class="watch-frame">
+<video controls playsinline preload="metadata" poster="assets/video/zs-poster.jpg" width="1280" height="720" aria-label="How ZeroStart works">
+<source src="assets/video/zs-june-web.mp4" type="video/mp4">
+</video>
+</div>
+<p class="watch-cap">Presented by a digital presenter. Earnings depend on your performance, commission tier, and customers remaining active and paying.</p>
+</div></section>
 
 <section id="earn"><div class="wrap">
 <h2>What you earn</h2>
