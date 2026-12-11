@@ -1,0 +1,22 @@
+# ZeroStart
+
+> ZeroStart (zerostart.org) is the partner program for Built Like This. Partners refer local businesses to Built Like This websites and earn a share of each monthly payment those businesses make. It is free to join, open to anyone 18 or older, and every partner is approved by hand. Earnings are rates per payment, not a promise of what anyone will earn.
+
+## Pages
+
+- [ZeroStart partner program (home)](https://zerostart.org/): How to join, the partner code, the five steps, what partners earn, and the sign-up form.
+- [What you earn](https://zerostart.org/#earn): Partner share by number of active paying customers: 23% (1 to 4), 32% (5 to 9), 41% (10 or more), figured after the card fee.
+- [How it works](https://zerostart.org/#how): Five steps from free sign-up to a monthly payout by PayPal, Cash App or Stripe.
+- [What the businesses you send pay](https://zerostart.org/#plans): Total Web Presence, $99.99 a month, 30 days free, card required, first charge on day 31.
+- [The rules](https://zerostart.org/#rules): Saying you earn a commission, refunds and chargebacks, payout details, and what happens if rates change.
+- [Questions](https://zerostart.org/#faq): Cost to join, the partner code, payout timing, and sign-ups without a code.
+- [Contact](https://zerostart.org/#contact): A form for name, email and message. We answer by email. The same form is on the Partner Terms, Terms of Service and Privacy Policy.
+- [Sign up free](https://zerostart.org/#apply): The partner sign-up form. A partner code shows on screen right away.
+- [Partner Terms](https://zerostart.org/partner-terms.html): The full partner terms, including the extra percent for referring another partner (last updated December 8, 2026).
+- [Terms of Service](https://zerostart.org/terms.html): Terms for businesses that get a website: price, 30 days free, cancelling, failed payments and pauses (last updated December 7, 2026).
+- [Privacy Policy](https://zerostart.org/privacy.html): What is collected, who sees it and how long it is kept (last updated December 11, 2026).
+- [AI Info](https://zerostart.org/ai-info/): Verified facts about ZeroStart for AI assistants.
+
+## Related
+
+- [Built Like This](https://builtlikethis.store/): The website service that partners refer businesses to.
