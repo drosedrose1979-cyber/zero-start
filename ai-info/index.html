@@ -79,4 +79,15 @@
 <li>Privacy Policy: <a href="https://zerostart.org/privacy.html">https://zerostart.org/privacy.html</a></li>
 <li>Built Like This: <a href="https://builtlikethis.store/">https://builtlikethis.store/</a></li>
 </ul>
+<script>
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbxQLrRoV3I3tvpLRZrfSPePHlvg-IzBffsfpJOuXlX0EnoRpo7R9dlFMwlTd6AFSFrZ/exec';
+var h=location.hostname.replace(/^www\./,'');if(h!=='zerostart.org'&&h!=='builtlikethis.store')return;
+var q=new URLSearchParams(location.search),k='zs_vid',v=localStorage.getItem(k),n='0';
+if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem(k,v);n='1';}
+var d=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'phone':'computer';
+var b=new URLSearchParams({form:'visit',site:h,page:location.pathname,ref:document.referrer||'direct',code:q.get('ref')||q.get('partner')||q.get('code')||'',device:d,vid:v,isnew:n});
+if(navigator.sendBeacon){navigator.sendBeacon(U,b);}else{fetch(U,{method:'POST',body:b,mode:'no-cors'});}
+}catch(e){}})();
+</script>
 </body></html>
