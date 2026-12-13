@@ -293,15 +293,16 @@ ans.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)re
 // Sign-ups are stored as responses in the ZeroStart partner application Google Form.
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeQ9DHuxgaGs-ZaFEXM1QUO-9BMOial-7Kik8zdS2vxOtXaIw/formResponse';
 const F={name:'entry.761690723',email:'entry.1841660741',phone:'entry.1346741250',how:'entry.456754019',adult:'entry.1318277425',code:'entry.149555684',ref:'entry.19990791'};
-const KEY='zs_partner2'; // v2: old random codes saved in a browser no longer show
+const KEYS=['zs_partner','zs_partner2']; // a 6-digit code already saved in either key is kept
 const $=id=>document.getElementById(id);
 const form=$('signup'),done=$('done'),err=$('f-err'),go=$('f-go');
 // Codes count up from 100001 (100001, 100002, ...). One counter on Google's side hands out each number once.
-const CODES_API='__CODES_EXEC_URL__';
+const CODES_API='https://script.google.com/macros/s/AKfycbxQLrRoV3I3tvpLRZrfSPePHlvg-IzBffsfpJOuXlX0EnoRpo7R9dlFMwlTd6AFSFrZ/exec';
 async function newCode(){const r=await fetch(CODES_API,{method:'POST',body:new URLSearchParams({form:'code'})});const j=await r.json();if(!j.ok||!/^\d{6}$/.test(j.code))throw new Error('no code');return j.code;}
 function show(rec,focus){form.hidden=true;done.hidden=false;$('mycode').textContent=rec.code;const u='https://builtlikethis.store/?ref='+rec.code;$('mylink').href=u;$('mylink').textContent='builtlikethis.store/?ref='+rec.code;if(focus)done.focus();}
-let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-if(saved&&/^\d{6}$/.test(saved.code))show(saved,false);
+function kept(){for(const key of KEYS){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&/^\d{6}$/.test(saved.code))return saved;}catch(e){}}return null;}
+const saved=kept();
+if(saved)show(saved,false);
 function fail(m,el){err.textContent=m;err.hidden=false;if(el)el.focus();}
 let busy=false;
 form.addEventListener('submit',async e=>{
@@ -318,13 +319,14 @@ form.addEventListener('submit',async e=>{
   if(!$('f-terms').checked)return fail('Check the box to agree to the Partner Terms.',$('f-terms'));
   busy=true;go.disabled=true;go.textContent='Signing you up...';
   try{
-    const code=await newCode();
+    const held=kept();
+    const code=held?held.code:await newCode();
     const body=new URLSearchParams();
     body.append(F.name,v('name'));body.append(F.email,v('email'));body.append(F.phone,v('phone'));
     body.append(F.how,v('how'));if(ref)body.append(F.ref,ref);body.append(F.adult,'Yes');body.append(F.code,code);
     await fetch(FORM,{method:'POST',mode:'no-cors',body});
-    const rec={code,email:v('email'),at:new Date().toISOString()};
-    try{localStorage.setItem(KEY,JSON.stringify(rec));}catch(e){}
+    const rec=held||{code,email:v('email'),at:new Date().toISOString()};
+    try{const json=JSON.stringify(rec);for(const key of KEYS)localStorage.setItem(key,json);}catch(e){}
     show(rec,true);
   }catch(x){
     busy=false;go.disabled=false;go.textContent='Sign up and get my code';
