@@ -90,6 +90,7 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.01em;margin-b
 .cform label{display:block;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:6px}
 .cform input[type=text],.cform input[type=email],.cform textarea{width:100%;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:44px}
 .cform textarea{min-height:120px;resize:vertical}
+.buybtn{border:0;cursor:pointer;background:var(--teal);color:#fff;font:800 16px 'Plus Jakarta Sans',system-ui,sans-serif;padding:14px 26px;border-radius:999px;min-height:44px;margin-top:18px}
 .cform button{border:0;cursor:pointer;background:var(--teal);color:#fff;font:800 16px 'Plus Jakarta Sans',system-ui,sans-serif;padding:14px 26px;border-radius:999px;min-height:44px;justify-self:start}
 .cform button:focus-visible{outline:3px solid #7FD3CC;outline-offset:3px}
 .cform button:disabled{opacity:.7;cursor:default}
@@ -176,8 +177,9 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <h2>आप जिन बिज़नेस को भेजते हो, वे क्या पेमेंट करते हैं</h2>
 <p class="sub">आपका कोड उनकी कीमत कम नहीं करता। यह सिर्फ़ उन्हें आपसे जोड़ता है।</p>
 <div class="plans" style="grid-template-columns:minmax(0,520px)">
-<div class="plan"><h3>Total Web Presence</h3><div class="price">$108 <small>प्रति महीना</small></div>
-<ul><li>आज $0। पहली चार्ज 15वें दिन</li><li>14 दिन मुफ़्त, कार्ड ज़रूरी। हर बिज़नेस के लिए एक मुफ़्त ट्रायल</li><li>हम वेबसाइट बनाते हैं, होस्ट करते हैं और चलाते रहते हैं</li></ul></div>
+<div class="plan" id="buy"><h3>Total Web Presence</h3><div class="price">₹4,328 <small>प्रति महीना</small></div>
+<ul><li>आज ₹0। पहली चार्ज 15वें दिन</li><li>14 दिन मुफ़्त, कार्ड ज़रूरी। हर बिज़नेस के लिए एक मुफ़्त ट्रायल</li><li>हम वेबसाइट बनाते हैं, होस्ट करते हैं और चलाते रहते हैं</li></ul>
+<button type="button" class="buybtn" id="buynow">14 दिन मुफ़्त शुरू करो</button><p class="note" id="buymsg" aria-live="polite" style="margin-top:12px"></p></div>
 </div>
 <p class="note">कभी भी कैंसिल करो। सभी पेमेंट फाइनल हैं।</p>
 <p class="note"><b>ऐड-ऑन:</b> अपॉइंटमेंट बुकिंग, होटल और कमरे के रिज़र्वेशन, ऑनलाइन पेमेंट और कैलेंडर। उपलब्ध हैं।</p>
@@ -240,7 +242,7 @@ footer a{color:var(--teal);text-decoration:none;font-weight:600}
 <button class="copy" type="button" id="copycode">कोड कॉपी करो</button>
 <p style="margin-top:12px;font-size:15px">इसे लिख लो या स्क्रीनशॉट ले लो। यह पेज इसे इस फ़ोन या कंप्यूटर पर भी याद रखता है।</p>
 <p style="margin-top:14px;font-weight:700;color:var(--cream)">आपका शेयर लिंक</p>
-<p style="font-size:15px;word-break:break-all"><a class="mail" id="mylink" href="https://builtlikethis.store/" target="_blank" rel="noopener">builtlikethis.store</a></p>
+<p style="font-size:15px;word-break:break-all"><a class="mail" id="mylink" href="https://zerostart.org/hi/#buy" target="_blank" rel="noopener">zerostart.org/hi</a></p>
 <button class="copy" type="button" id="copylink">लिंक कॉपी करो</button>
 <p style="margin-top:8px;font-size:15px">यह लिंक किसी बिज़नेस को भेजो। यह चेकआउट पर उनके लिए आपका कोड भर देता है।</p>
 <ol>
@@ -272,7 +274,7 @@ const QA=[
 ["मैं अपने कोड का क्या करूँ?","इसे स्थानीय बिज़नेस को दो। वे Built Like This वेबसाइट के लिए साइन अप करते समय इसे डालते हैं, और इससे वे आपसे जुड़ जाते हैं।","#how"],
 ["मुझे पेमेंट कब मिलती है?","हर महीने, उस महीने क्लियर हुई हर पेमेंट के लिए। कोई होल्ड नहीं। आप PayPal या Stripe चुनते हैं।","#faq"],
 ["साइन-अप मुझे कब पेमेंट देना शुरू करता है?","हर बिज़नेस 14 दिन मुफ़्त से शुरू करता है, इसलिए आपका पहला हिस्सा उस मासिक पेमेंट में आता है जो 15वें दिन उनकी पहली चार्ज क्लियर होने के बाद आती है।","#plans"],
-["बिज़नेस क्या पेमेंट करते हैं?","14 दिन मुफ़्त के बाद $108 प्रति महीना, कार्ड ज़रूरी। आपका कोड उनकी कीमत नहीं बदलता।","#plans"],
+["बिज़नेस क्या पेमेंट करते हैं?","14 दिन मुफ़्त के बाद ₹4,328 प्रति महीना, कार्ड ज़रूरी। आपका कोड उनकी कीमत नहीं बदलता।","#plans"],
 ["अगर कोई पेमेंट रिफ़ंड हो जाए तो क्या होगा?","अगर कोई पेमेंट जिस पर आपको पेमेंट मिला था, रिफ़ंड हो जाती है या चार्जबैक हो जाती है, तो आप उस पर अपने कमीशन का आधा हिस्सा अपनी अगली पेमेंट से वापस देते हो।","#rules"],
 ["मैं आपसे संपर्क कैसे करूँ?","कॉन्टैक्ट फॉर्म से मैसेज भेजो। हम ईमेल से जवाब देंगे।","#contact"]
 ];
@@ -299,7 +301,7 @@ const form=$('signup'),done=$('done'),err=$('f-err'),go=$('f-go');
 // Codes count up from 100001 (100001, 100002, ...). One counter on Google's side hands out each number once.
 const CODES_API='https://script.google.com/macros/s/AKfycbxQLrRoV3I3tvpLRZrfSPePHlvg-IzBffsfpJOuXlX0EnoRpo7R9dlFMwlTd6AFSFrZ/exec';
 async function newCode(){const r=await fetch(CODES_API,{method:'POST',body:new URLSearchParams({form:'code'})});const j=await r.json();if(!j.ok||!/^\d{6}$/.test(j.code))throw new Error('no code');return j.code;}
-function show(rec,focus){form.hidden=true;done.hidden=false;$('mycode').textContent=rec.code;const u='https://builtlikethis.store/?ref='+rec.code;$('mylink').href=u;$('mylink').textContent='builtlikethis.store/?ref='+rec.code;if(focus)done.focus();}
+function show(rec,focus){form.hidden=true;done.hidden=false;$('mycode').textContent=rec.code;const u='https://zerostart.org/hi/?ref='+rec.code+'#buy';$('mylink').href=u;$('mylink').textContent='zerostart.org/hi/?ref='+rec.code;if(focus)done.focus();}
 function kept(){for(const key of KEYS){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&/^\d{6}$/.test(saved.code))return saved;}catch(e){}}return null;}
 const saved=kept();
 if(saved)show(saved,false);
@@ -369,6 +371,24 @@ var d=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'phone':'computer';
 var b=new URLSearchParams({form:'visit',site:h,page:location.pathname,ref:document.referrer||'direct',code:q.get('ref')||q.get('partner')||q.get('code')||'',device:d,vid:v,isnew:n});
 if(navigator.sendBeacon){navigator.sendBeacon(U,b);}else{fetch(U,{method:'POST',body:b,mode:'no-cors'});}
 }catch(e){}})();
+</script>
+<script>
+// India checkout: Stripe Payment Link for Total Web Presence, INR 4,328 a month, 14 days free, card required.
+// A partner link (?ref=123456 or ?ref=ZS-XXXXXXXX) rides along as client_reference_id, tagged the same way as builtlikethis.store: ZS-..., ZL-123456, BN-912345.
+(function(){
+var PAY_IN='https://buy.stripe.com/8x27sK4K5azbg40edAeQM04';
+var CA='23456789ABCDEFGHJKMNPQRSTVWXYZ',NEWRE=new RegExp('^ZS-['+CA+']{8}$');
+function norm(c){c=String(c||'').replace(/[\s-]+/g,'').toUpperCase();return /^ZS./.test(c)&&c.length===10?'ZS-'+c.slice(2):c;}
+function tag(c){return NEWRE.test(c)?c:/^[1-8][0-9]{5}$/.test(c)?'ZL-'+c:/^9[0-9]{5}$/.test(c)?'BN-'+c:'';}
+var U=new URLSearchParams(location.search),q=norm(U.get('ref')||U.get('partner')||U.get('code')||'');
+try{if(tag(q))localStorage.setItem('zs_hi_ref',JSON.stringify({c:q,t:Date.now()}));}catch(e){}
+var b=document.getElementById('buynow');if(!b)return;
+b.addEventListener('click',function(){
+  var c='';try{var s=JSON.parse(localStorage.getItem('zs_hi_ref')||'null');if(s&&tag(s.c)&&Date.now()-s.t<30*864e5)c=s.c;}catch(e){c=q;}
+  var u=PAY_IN,r=tag(c);if(r)u+='?client_reference_id='+encodeURIComponent(r);
+  location.href=u;
+});
+})();
 </script>
 </body>
 </html>
