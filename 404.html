@@ -5,8 +5,13 @@
 <title>Built Like This</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://builtlikethis.store/">
-<meta http-equiv="refresh" content="0; url=https://builtlikethis.store/">
-<script>location.replace("https://builtlikethis.store/");</script>
+<script>
+// Forward to builtlikethis.store, keeping ?ref= partner codes and #buy.
+// zerostart.org/hi (and anything under it) goes to the India page builtlikethis.store/hi/.
+(function(){var p=location.pathname,t=/^\/hi(\/|$)/.test(p)?'https://builtlikethis.store/hi/':'https://builtlikethis.store/';
+var h=location.hash==='#buy'?'#plans':location.hash;location.replace(t+location.search+h);})();
+</script>
+<meta http-equiv="refresh" content="1; url=https://builtlikethis.store/">
 </head>
 <body>
 <p>Taking you to <a href="https://builtlikethis.store/">builtlikethis.store</a>…</p>
